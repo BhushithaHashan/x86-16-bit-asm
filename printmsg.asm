@@ -8,13 +8,15 @@ start:
 	mov es,ax
 	mov si,msg
 	mov di,0
+	mov bl,0x0E
 print_loop:
 	mov al,[ds:si]
 	cmp al,0
 	je halt
 	mov byte[es:di],al
 	inc di
-	mov byte[es:di],0x0E
+	mov byte[es:di],bl
+	inc bl
 	inc si
 	inc di
 	jmp print_loop
